@@ -29,7 +29,8 @@ namespace Disk {
         Path,
         Verbose,
         ForceAscii,
-        ForceBinary
+        ForceBinary,
+        ForceBasic
     }
 
     public class Context {
@@ -109,6 +110,7 @@ namespace Disk {
                 new MiniOption.DefineData(OptionType.Verbose,"v","verbose",false),
                 new MiniOption.DefineData(OptionType.ForceAscii,null,"ascii",false),
                 new MiniOption.DefineData(OptionType.ForceBinary,null,"binary",false),
+                new MiniOption.DefineData(OptionType.ForceBasic,null,"basic",false),
 
                 new MiniOption.DefineData(OptionType.Help,"h","help",false),
                 new MiniOption.DefineData(OptionType.Help,"?",null,false)
@@ -139,6 +141,7 @@ namespace Disk {
             Console.WriteLine(" -v,--verbose Set verbose mode");
             Console.WriteLine(" --binary Force binary mode");
             Console.WriteLine(" --ascii Force ASCII mode");
+            Console.WriteLine(" --basic Force BASIC mode");
             Console.WriteLine();
             Console.WriteLine(" -h,-?,--help  This one");
         }
@@ -206,6 +209,10 @@ namespace Disk {
 
                 case OptionType.ForceBinary:
                     Setting.ForceBinaryMode = true;
+                    break;
+
+                case OptionType.ForceBasic:
+                    Setting.ForceBasicMode = true;
                     break;
 
                 case OptionType.Verbose:

@@ -96,6 +96,8 @@ namespace Disk {
 
         const int BinaryFileModeByte = 0x01;
 
+        const int BasicFileModeByte = 0x02;
+
         const int AsciiFileModeByte = 0x04;
 
 
@@ -114,9 +116,9 @@ namespace Disk {
         /// ファイルエントリの設定
         /// </summary>
         public void Set(string Filename, int Size, DateTime FileDate,int ExecuteAddress, int LoadAddress,
-            bool UseBinaryFileMode = true, bool NoPassword = true) {
+            int fileModeByte = BinaryFileModeByte, bool NoPassword = true) {
             SetTime(FileDate);
-            FileMode = UseBinaryFileMode ? BinaryFileModeByte : AsciiFileModeByte;
+            FileMode = fileModeByte;
 
             // サイズがWORDよりも大きい場合は0にする
             if (Size >= 0x10000) Size = 0x0;

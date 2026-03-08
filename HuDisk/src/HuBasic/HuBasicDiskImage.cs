@@ -213,8 +213,14 @@ namespace Disk {
 
         private HuFileEntry MakeFileEntry(string EntryFilename, int Size, DateTime FileDate) {
             var fe = DiskEntry.GetWritableEntry(EntryFilename);
-            fe.Set(EntryFilename, Size, FileDate, Setting.ExecuteAddress, Setting.LoadAddress, !Setting.ForceAsciiMode);
+            fe.Set(EntryFilename, Size, FileDate, Setting.ExecuteAddress, Setting.LoadAddress, GetFileModeByte());
             return fe;
+        }
+
+        private int GetFileModeByte() {
+            if (Setting.ForceAsciiMode) return 0x04;
+            if (Setting.ForceBasicMode) return 0x02;
+            return 0x01;
         }
 
         private bool WriteFileToImage(string FilePath, int Size, int StartCluster) {

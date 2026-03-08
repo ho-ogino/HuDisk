@@ -14,6 +14,7 @@ namespace Disk {
 
         public bool ForceAsciiMode;
         public bool ForceBinaryMode;
+        public bool ForceBasicMode;
 
 
         public string EntryName = "";
